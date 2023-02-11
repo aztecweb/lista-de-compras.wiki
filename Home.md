@@ -19,8 +19,10 @@ Algumas dependências são necessárias para o funcionamento, são elas:
 ```bash
 # Faz o clone do repositório remoto para o local.
 git clone https://github.com/aztecweb/lista-de-compras.git
+
 # Entra no diretório que foi clonado
 cd lista-de-compras
+
 # Executa a instalação das dependências do node_modules.
 yarn
 ```
