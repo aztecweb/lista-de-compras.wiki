@@ -1,10 +1,8 @@
-# Bem-vindo a wiki da Lista-de-Compras
-
 # Sobre o projeto
 
 O projeto é uma iniciativa da comunidade de formação Aztec, que visa uma mentoria e desenvolvimento coletiva e gratuita dos participantes, um trabalho colaborativo para o desenvolvimento de uma aplicação de lista de compras.
 
-## Como executar
+# Como executar
 
 Algumas dependências são necessárias para o funcionamento, são elas:
 
@@ -12,7 +10,7 @@ Algumas dependências são necessárias para o funcionamento, são elas:
 - Yarn
 
 
-### Instalação
+## Instalação
 
 **Siga os passos abaixo para instalar e executar o projeto:**
 
@@ -27,7 +25,7 @@ cd lista-de-compras
 yarn
 ```
 
-### Execução
+## Execução
 
 ```bash
 # Executa o projeto em modo de desenvolvimento
