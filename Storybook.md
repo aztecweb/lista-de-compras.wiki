@@ -8,7 +8,7 @@ Stories é que o Storybook chama cada página de documentação. São as "histó
 
 ## Exemplo de um Stories
 
-**Button.stories.tsx** (Stories + Typescript)
+**Button.stories.ts** (Stories + Typescript)
 
 ```ts
 // Importa os tipos Typescript/React do Storybook.
@@ -148,3 +148,110 @@ const meta: Meta<typeof Button> = {
 
 ![Storybook](images/Button_001.gif)
 
+## Criando um componente
+
+Para ter um Stories é necessário primeiro ter um componente criado. Para criar um componente utilizando React, siga os passos a seguir.
+
+Crie um novo arquivo para seu componente. É recomendado criar uma pasta com o nome descritivo do componente dentro da pasta **"components"**, dentro de **src**. O Arquivo deve ter o `NomeDoComponente` seguido por `.tsx`. Ex: `Button.tsx`. 
+Criado o arquivo, siga para a construção do componente. Comece declarando a interface que vai nomear os tipos das propriedades do Componente.
+
+```tsx
+// Declara a interface contendo os tipos do componente Button.
+interface ButtonProps {
+// Atribua um tipo boolean para descrever se o componente é primario ou não.
+// A interrogação '?' é utilizada para dizer que o tipo é opcional.
+  primary?: boolean;
+
+// Atribua o tipo string para o controlador de cores do seu componente, caso 
+//venha utilizar esse controlador nos stories.
+  backgroundColor?: string;
+
+// Label será o texo do seu componente e portanto deve ser do tipo do string.
+  label?: string;
+
+// O evento onClick do botão é uma função do tipo void e é opcional.
+  onClick?: () => void;
+}
+
+```
+Agora que foi declarado uma interface com os tipos do componente, prossiga para a criação da função do componente.
+
+Logo abaixo da interface escreva a função para o componente.
+```tsx
+...
+
+// Declara função do componente Button e os seus atributos seguindo a regra de tipos da interface.
+export const Button = ({
+    primary = false,
+    backgroundColor,
+    label,
+    ...props
+    
+  }: ButtonProps) => {
+    return (
+      <button className='botao botao-exemplo'>Exemplo</button>  
+    )
+  }
+
+/* 
+“Props” é uma forma reduzida de dizer propriedades. Elas são usadas para passar 
+dados entre componentes. O fluxo de dados do React entre componentes é 
+unidirecional (somente do componente pai para o componente filho)
+*/
+```
+
+Agora você já tem um componente pronto mas por enquanto não possui nenhuma estilização e também nenhum dos atributos que você declarou estão sendo realmente utilizados no elemento do seu componente.
+
+Crie um arquivo para os estilos do seu componente. O arquivo de estilos deve ter a sua nomenclatura utilizando o `NomeDoComponente` seguido por `.css`. Ex: `Button.css`.
+
+Depois de criado o arquivo de estilos, importe ele no arquivo do seu componente. Na primeira linha do arquivo `Button.tsx` faça a importação.
+```tsx
+// Importa arquivos de estilos
+import './Button.css';
+...
+```
+
+Agora vamos a construção do arquivo de estilos:
+
+```css
+/* Referenciando a className do elemento button do seu componente*/
+.button-example {
+    display: inline-block;
+    background-color: #F9A109;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    font-weight: 700;    
+    padding: 20px 25px;
+}
+```
+Após finalizar o arquivo de estilos do seu componente, retorne ao arquivo do Componente para declarar os atributos necessário nos elementos. Nesse exemplo, edite o elemento `<button>` com os atributos desejados.
+
+```tsx
+...
+export const Button = ({
+    primary = false,
+    backgroundColor,
+    label = 'exemplo',
+    ...props
+    
+  }: ButtonProps) => {
+    return (
+      <button 
+      type = 'button'
+      className='botao botao-exemplo'
+      style={{ backgroundColor }} 
+      // É necessário utilizar o background color como atributo de estilo. 
+      // Lembre-se que ele será utilizado para referênciar o controlador
+      // de cores no stories. 
+      {...props}
+      >
+      {label} 
+      </button>  
+    )
+  }
+``` 
+Com todos esses passos concluídos, você terá um componente funcional.
