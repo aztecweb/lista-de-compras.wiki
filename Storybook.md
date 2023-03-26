@@ -255,3 +255,51 @@ export const Button = ({
   }
 ``` 
 Com todos esses passos concluídos, você terá um componente funcional.
+
+## Criando um Stories
+
+Tendo um componente pronto, é hora de criar um arquivo novo de Stories e importar o seu componente.
+
+Crie um arquivo de Stories do seu componente. O nome do seu arquivo deve ser o `NomeDoComponente` seguido por `.stories.ts`. por exemplo: `Button.stories.ts`.
+
+Agora vamos importar o seu componente dentro do arquivo `Button.stories.ts`.
+
+```ts
+// Começamos importando o Meta e o StoryObj.
+import type { Meta, StoryObj } from '@storybook/react';
+
+// Então importamos o componente.
+import { Button } from './Button';
+
+// Agora vamos declarar os metadados dos Stories e o Stories.
+const meta = {
+    title: 'Itens/Button',
+    component: Button,
+    tags: ['autodocs'],
+    argTypes: {
+        backgroundColor: {control: 'color'}
+    },
+} satisfies Meta<typeof Button>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>
+
+export const Primario: Story = {}
+```
+Com isso você já tem um Stories criado. Para informações sobre os "metadados" 
+declarado no código, volte a seção de [Metadados do Story](#metadados-do-stories).
+
+### Criando um estado do componente
+
+```ts
+// Exporta como "Primario" e declara os tipos como um "Story".
+export const Primario: Story = {
+    args: {
+        primary: true,
+        label: 'Save',
+    },
+};
+```
+
+O objeto **"args"** contém valores de variáveis que o componente irá receber no Storybook e mudam de acordo com o estado. Estas variáveis podem estar definidas dentro do componente.
