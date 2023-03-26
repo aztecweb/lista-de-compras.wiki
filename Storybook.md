@@ -303,3 +303,9 @@ export const Primario: Story = {
 ```
 
 O objeto **"args"** contém valores de variáveis que o componente irá receber no Storybook e mudam de acordo com o estado. Estas variáveis podem estar definidas dentro do componente.
+
+### Exemplo de componente na interface
+
+Confira uma imagem de exemplo de um componente de botão, na interface do Storybook.
+
+![Exemplo de componente na interface](./images/Button_example.png)
